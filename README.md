@@ -16,6 +16,6 @@ Script	Content:
 
 06_mpa_overlap.R:	MPA coverage 
 
-07_jackknife.R	Jackknife over individuals: node recovery and robustness
+07_jackknife.R: Jackknife over individuals: node recovery and robustness
 
-08_analisis_revision.R	MPA coverage by node positions and buffers; edge weights; robustness with minimum edge weight 2; in- and out-degree symmetry
+08_analisis_revision.R:	MPA coverage by node positions and buffers; edge weights; robustness with minimum edge weight 2; in- and out-degree symmetry
