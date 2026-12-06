@@ -9,6 +9,7 @@
 #    g_<red>_a          grafo igraph dirigido y ponderado
 #    nodes_<red>_a      nodos (sf, con id, n, lon, lat)
 #    edges_df_<red>_a   aristas con coordenadas (para graficar)
+#  En redes_premolt también: posiciones de cada nodo (sf)
 #
 #  Ejecutar en una sesión nueva de R. Define construir_red(),
 #  que también usa 02_redes_invierno.R.
@@ -82,7 +83,13 @@ construir_red <- function(datos, d, prop_individuos = 0.5) {
     left_join(nodes, by = c("to" = "id")) %>%
     rename(xend = lon, yend = lat)
 
-  list(g = g, nodes = nodes, edges_df = edges_df, transiciones = transiciones)
+  # posiciones de cada nodo (para la cobertura por AMP según footprint)
+  posiciones <- xy_sf %>%
+    filter(clust %in% clusters_validos) %>%
+    mutate(nodo = as.character(clust))
+
+  list(g = g, nodes = nodes, edges_df = edges_df, transiciones = transiciones,
+       posiciones = posiciones)
 }
 
 # ------------------------------------------------------------
