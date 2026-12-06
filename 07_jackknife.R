@@ -1,5 +1,5 @@
 # ============================================================
-#  07 - ESTABILIDAD DE LAS REDES (respuesta al revisor 1)
+#  07 - ESTABILIDAD DE LAS REDES 
 #  1. Jackknife: se rearma cada red dejando afuera un individuo
 #     por vez y se registra:
 #     - nodos de la red completa presentes en la réplica (un nodo
