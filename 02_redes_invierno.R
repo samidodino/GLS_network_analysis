@@ -64,6 +64,7 @@ tabla_redes <- bind_rows(lapply(redes, function(x) tibble(
   Colony    = x[[2]],
   Stage     = x[[3]],
   `N nodes` = vcount(x[[4]]),
-  `N edges` = ecount(x[[4]]))))
+  `N edges` = ecount(x[[4]]),
+  `Connectance (%)` = round(100 * ecount(x[[4]]) / vcount(x[[4]])^2))))
 
 tabla_redes
